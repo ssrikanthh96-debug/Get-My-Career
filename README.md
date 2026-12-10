@@ -49,6 +49,9 @@ HTML5, CSS3, JavaScript (ES6)
 - Admin dashboard to manage listings
 - Verified data from official sources
 
+## Deploy Link
+https://get-my-career.netlify.app/
+
 ## Author
 
 Srikanth H – [@ssrikanthh96-debug](https://github.com/ssrikanthh96-debug)
