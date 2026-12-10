@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareerPath – Career Guidance and Information Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#home" class="logo">CareerPath</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#guide">My Guide</a>
+    <a href="#careers">Careers</a>
+    <a href="#test">Aptitude Test</a>
+    <a href="#courses">Courses</a>
+    <a href="#scholarships">Scholarships</a>
+    <a href="#placements">Placements</a>
+    <a href="#skills">Skills</a>
+  </nav>
+  <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>Find the career that fits how you think.</h1>
+      <p>CareerPath brings careers, courses, scholarships, placements and skill roadmaps into one place for students and young professionals.</p>
+      <div class="btn-row">
+        <a href="#guide" class="btn primary">Get my career guide</a>
+        <a href="#test" class="btn ghost">Take the aptitude test</a>
+      </div>
+      <p class="note">All listings in this demo are sample data. Always confirm details on official websites.</p>
+    </div>
+    <div class="picker card">
+      <h2>What do you enjoy?</h2>
+      <p class="muted">Pick one or more. We'll suggest fields to look at.</p>
+      <div class="chips" id="interestChips"></div>
+      <div id="interestResult" class="interest-result">Select an interest to see suggestions.</div>
+    </div>
+  </section>
+
+  <!-- PERSONAL CAREER GUIDE -->
+  <section id="guide">
+    <div class="section-head">
+      <h2>Your career guide</h2>
+      <p>Answer five short questions. The guide is built from your answers.</p>
+    </div>
+    <div class="card test-box">
+      <div id="gWizard">
+        <div class="test-top"><span id="gStepLabel"></span></div>
+        <div class="progress"><div id="gBar"></div></div>
+        <h3 id="gTitle"></h3>
+        <p class="muted" id="gHelp"></p>
+        <div id="gBody"></div>
+        <div class="btn-row">
+          <button class="btn ghost" id="gBack">Back</button>
+          <button class="btn primary" id="gNext">Next</button>
+        </div>
+      </div>
+      <div id="gResult" hidden></div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SUMMARY -->
+  <section class="stats">
+    <div class="stat card"><strong id="statResults">0</strong><span>Tests taken</span></div>
+    <div class="stat card"><strong id="statBest">–</strong><span>Best score</span></div>
+    <div class="stat card"><strong id="statBookmarks">0</strong><span>Saved courses</span></div>
+    <div class="stat card"><strong id="statSaved">0</strong><span>Saved opportunities</span></div>
+  </section>
+
+  <!-- CAREERS -->
+  <section id="careers">
+    <div class="section-head">
+      <h2>Explore careers</h2>
+      <p>Search by name or skill, or filter by field.</p>
+    </div>
+    <div class="filters">
+      <input type="search" id="careerSearch" placeholder="Search careers or skills" aria-label="Search careers">
+      <select id="careerField" aria-label="Filter careers by field"><option value="all">All fields</option></select>
+    </div>
+    <div class="grid" id="careerGrid"></div>
+  </section>
+
+  <!-- APTITUDE TEST -->
+  <section id="test">
+    <div class="section-head">
+      <h2>Aptitude test</h2>
+      <p>12 questions across six areas. You have 10 minutes.</p>
+    </div>
+
+    <div class="card test-box">
+      <div id="testStart">
+        <p>Areas covered: logical reasoning, numerical ability, verbal ability, analytical thinking, technical aptitude and general knowledge.</p>
+        <button class="btn primary" id="startTest">Start test</button>
+      </div>
+
+      <div id="testRun" hidden>
+        <div class="test-top">
+          <span id="qCount">Question 1 of 12</span>
+          <span id="timer" class="timer">10:00</span>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="progressBar"></div></div>
+        <p class="q-cat" id="qCat"></p>
+        <h3 id="qText"></h3>
+        <div id="qOptions" class="options"></div>
+        <div class="btn-row">
+          <button class="btn ghost" id="prevQ">Back</button>
+          <button class="btn primary" id="nextQ">Next</button>
+        </div>
+      </div>
+
+      <div id="testResult" hidden>
+        <h3>Your aptitude report</h3>
+        <p class="big-score"><span id="scoreTotal"></span></p>
+        <div id="catBars"></div>
+        <h4>Suggested career fields</h4>
+        <div class="chips" id="recChips"></div>
+        <button class="btn primary" id="retake">Retake test</button>
+      </div>
+    </div>
+
+    <div class="card history">
+      <h3>Previous results</h3>
+      <div id="historyList" class="muted">No tests taken yet.</div>
+      <button class="btn ghost small" id="clearHistory">Clear history</button>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="section-head">
+      <h2>Courses</h2>
+      <p>Sample data. Check eligibility, fees and dates with the institution.</p>
+    </div>
+    <div class="filters">
+      <input type="search" id="courseSearch" placeholder="Search courses" aria-label="Search courses">
+      <select id="courseLevel" aria-label="Filter courses by level">
+        <option value="all">All levels</option>
+        <option>Diploma</option><option>Undergraduate</option><option>Postgraduate</option><option>Certification</option>
+      </select>
+      <label class="check"><input type="checkbox" id="onlySaved"> Saved only</label>
+    </div>
+    <div class="grid" id="courseGrid"></div>
+    <div class="card" id="compareBox" hidden></div>
+  </section>
+
+  <!-- SCHOLARSHIPS -->
+  <section id="scholarships">
+    <div class="section-head">
+      <h2>Scholarship alerts</h2>
+      <p>Sample listings to show how alerts work. They are not real scholarships.</p>
+    </div>
+    <div class="filters">
+      <select id="schLevel" aria-label="Filter by education level">
+        <option value="all">All levels</option>
+        <option>10th</option><option>12th</option><option>Undergraduate</option><option>Postgraduate</option>
+      </select>
+      <select id="schType" aria-label="Filter by type">
+        <option value="all">Government and private</option>
+        <option>Government</option><option>Private</option>
+      </select>
+    </div>
+    <div class="grid" id="schGrid"></div>
+  </section>
+
+  <!-- PLACEMENTS -->
+  <section id="placements">
+    <div class="section-head">
+      <h2>Placements and internships</h2>
+      <p>Sample listings. Save them and track your application status.</p>
+    </div>
+    <div class="filters">
+      <select id="plType" aria-label="Filter by type">
+        <option value="all">All types</option>
+        <option>Internship</option><option>Apprenticeship</option><option>Entry-level job</option>
+      </select>
+      <label class="check"><input type="checkbox" id="plSaved"> Saved only</label>
+    </div>
+    <div class="grid" id="plGrid"></div>
+    <div class="card prep">
+      <h3>Placement preparation</h3>
+      <ul>
+        <li>Practise aptitude questions daily, starting with the test above.</li>
+        <li>Write a one-page resume with projects, skills and measurable results.</li>
+        <li>Prepare a two-minute introduction and three stories from your projects.</li>
+        <li>Revise core subject basics, such as data structures for IT roles.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head">
+      <h2>Skill roadmap</h2>
+      <p>Choose a career goal to see skills to build, in order.</p>
+    </div>
+    <div class="filters">
+      <select id="goalSelect" aria-label="Choose career goal"></select>
+    </div>
+    <div class="card" id="roadmap"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>CareerPath is a student project. Information shown is sample data unless stated otherwise.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
